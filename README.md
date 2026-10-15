@@ -24,7 +24,7 @@ Then run:
 ### Data Model
 
 ```
-PaymentAccount          (Holder, Note)
+PaymentAccount          (Alias, Holder, Note)
  ├── BankAccount         (+ BIC, IBAN, Name)
  ├── CreditCard          (+ CardType, Last4Digits, ExpiryDate)
  └── OnlineAccount       (+ Provider, AccountEmail)
@@ -59,7 +59,7 @@ Apply the extension to `Clesson\Silverstripe\PaymentAccount\Forms\GridFieldConfi
 
 | Table | Contents |
 |---|---|
-| `BankAccount_PaymentAccount` | Base fields (Holder, Note, ClassName) + ContactID (via contacts extension) |
+| `BankAccount_PaymentAccount` | Base fields (Alias, Holder, Note, ClassName) + ContactID (via contacts extension) |
 | `BankAccount_BankAccount` | Bank-specific fields (Name, BIC, IBAN) |
 | `BankAccount_CreditCard` | Card-specific fields (CardType, Last4Digits, ExpiryDate) |
 | `BankAccount_OnlineAccount` | Online account fields (Provider, AccountEmail) |
