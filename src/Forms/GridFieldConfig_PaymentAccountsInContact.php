@@ -48,12 +48,6 @@ class GridFieldConfig_PaymentAccountsInContact extends GridFieldConfig
                     return DBField::create_field('Varchar', $record->TypeLabel);
                 },
             ],
-            'Alias' => [
-                'title'    => _t(PaymentAccount::class . '.ALIAS', 'Alias'),
-                'callback' => function (PaymentAccount $record, string $column, $grid): DBField {
-                    return DBField::create_field('Varchar', $record->Alias);
-                },
-            ],
             'Holder' => [
                 'title'    => _t(PaymentAccount::class . '.HOLDER', 'Account holder'),
                 'callback' => function (PaymentAccount $record, string $column, $grid): DBField {

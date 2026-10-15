@@ -134,12 +134,15 @@ class BankAccount extends PaymentAccount
     }
 
     /**
-     * Returns a short summary of the bank account (bank name and IBAN).
+     * Returns the alias when set, otherwise the bank name and IBAN.
      *
      * @return string
      */
     public function getSummary(): string
     {
+        if ($this->Alias !== null && $this->Alias !== '') {
+            return $this->Alias;
+        }
         $parts = array_filter([$this->Name, $this->IBAN]);
         return implode(' — ', $parts);
     }

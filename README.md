@@ -24,7 +24,7 @@ Then run:
 ### Data Model
 
 ```
-PaymentAccount          (Alias, Holder, Note)
+PaymentAccount          (Holder, Alias, Note)
  ├── BankAccount         (+ BIC, IBAN, Name)
  ├── CreditCard          (+ CardType, Last4Digits, ExpiryDate)
  └── OnlineAccount       (+ Provider, AccountEmail)

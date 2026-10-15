@@ -7,9 +7,8 @@ en:
   Clesson\Silverstripe\PaymentAccount\Models\PaymentAccount:
     PLURALNAME: 'Payment accounts'
     SINGULARNAME: 'Payment account'
-    ALIAS: 'Alias'
-    ALIAS_DESCRIPTION: 'Optional name to easily identify this account, e.g. "Business account".'
     HOLDER: 'Account holder'
+    ALIAS: 'Alias'
     NOTE: 'Note'
     CONTACT: 'Contact'
 
