@@ -7,6 +7,8 @@ de:
   Clesson\Silverstripe\PaymentAccount\Models\PaymentAccount:
     PLURALNAME: 'Zahlungskonten'
     SINGULARNAME: 'Zahlungskonto'
+    ALIAS: 'Alias'
+    ALIAS_DESCRIPTION: 'Optionaler Name zur einfachen Identifikation dieses Kontos, z. B. "Geschäftskonto".'
     HOLDER: 'Kontoinhaber'
     NOTE: 'Notiz'
     CONTACT: 'Kontakt'

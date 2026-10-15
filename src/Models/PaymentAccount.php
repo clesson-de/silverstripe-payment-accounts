@@ -19,6 +19,7 @@ use SilverStripe\Security\Permission;
  * The has_one relation to Contact is provided by
  * Clesson\Silverstripe\Contacts\Extensions\PaymentAccountContactExtension.
  *
+ * @property string $Alias
  * @property string $Holder
  * @property string $Note
  * @property-read string $TypeLabel
@@ -49,6 +50,7 @@ class PaymentAccount extends DataObject
      * @inheritdoc
      */
     private static array $db = [
+        'Alias'  => 'Varchar(100)',
         'Holder' => 'Varchar(150)',
         'Note'   => 'Text',
     ];
@@ -59,6 +61,7 @@ class PaymentAccount extends DataObject
     public function fieldLabels($includerelations = true): array
     {
         $labels = parent::fieldLabels($includerelations);
+        $labels['Alias']      = _t(__CLASS__ . '.ALIAS', 'Alias');
         $labels['Holder']     = _t(__CLASS__ . '.HOLDER', 'Account holder');
         $labels['Note']       = _t(__CLASS__ . '.NOTE', 'Note');
         $labels['Created']    = _t('Clesson\Silverstripe\PaymentAccount\Common.CREATED', 'Created');
@@ -99,7 +102,11 @@ class PaymentAccount extends DataObject
     {
         $fields = parent::getCMSFields();
 
-        $fields->removeByName(['Holder', 'Note', 'ContactID']);
+        $fields->removeByName(['Alias', 'Holder', 'Note', 'ContactID']);
+
+        /** @var TextField $aliasField */
+        $aliasField = TextField::create('Alias', $this->fieldLabel('Alias'));
+        $aliasField->setDescription(_t(__CLASS__ . '.ALIAS_DESCRIPTION', 'Optional name to easily identify this account, e.g. "Business account".'));
 
         /** @var TextField $holderField */
         $holderField = TextField::create('Holder', $this->fieldLabel('Holder'));
@@ -108,6 +115,7 @@ class PaymentAccount extends DataObject
         $noteField = TextareaField::create('Note', $this->fieldLabel('Note'));
 
         $fields->addFieldsToTab('Root.Main', [
+            $aliasField,
             $holderField,
             $noteField,
         ]);
