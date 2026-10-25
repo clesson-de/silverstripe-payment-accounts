@@ -59,4 +59,20 @@ class PaymentAccountTest extends SapphireTest
         $account->Alias = '';
         $this->assertSame($expected, $account->getSummary());
     }
+
+    /** Rejects card types outside the documented options. */
+    public function testCreditCardRejectsUnsupportedType(): void
+    {
+        $account = CreditCard::create(['Holder' => 'Owner', 'CardType' => 'unsupported']);
+
+        $this->assertFalse($account->validate()->isValid());
+    }
+
+    /** Rejects online providers outside the documented options. */
+    public function testOnlineAccountRejectsUnsupportedProvider(): void
+    {
+        $account = OnlineAccount::create(['Holder' => 'Owner', 'Provider' => 'unsupported']);
+
+        $this->assertFalse($account->validate()->isValid());
+    }
 }

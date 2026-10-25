@@ -28,6 +28,7 @@ en:
     CARD_TYPE: 'Card type'
     LAST_4_DIGITS: 'Last 4 digits'
     EXPIRY_DATE: 'Expiry date'
+    CARD_TYPE_INVALID: 'Select a valid card type.'
 
   Clesson\Silverstripe\PaymentAccount\Models\OnlineAccount:
     PLURALNAME: 'Online accounts'
@@ -35,6 +36,7 @@ en:
     HOLDER: 'Account owner'
     PROVIDER: 'Provider'
     ACCOUNT_EMAIL: 'Account e-mail'
+    PROVIDER_INVALID: 'Select a valid online account provider.'
 
   Clesson\Silverstripe\PaymentAccount\Constants\CreditCardType:
     VISA: 'Visa'

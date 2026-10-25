@@ -19,7 +19,8 @@
         }
     ],
     "require": {
-        "silverstripe/framework": "^6"
+        "silverstripe/framework": "^6",
+        "symbiote/silverstripe-gridfieldextensions": "^5"
     },
     "autoload": {
         "psr-4": {

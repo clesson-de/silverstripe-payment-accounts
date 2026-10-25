@@ -28,6 +28,7 @@ de:
     CARD_TYPE: 'Kartentyp'
     LAST_4_DIGITS: 'Letzte 4 Ziffern'
     EXPIRY_DATE: 'Ablaufdatum'
+    CARD_TYPE_INVALID: 'Bitte einen gültigen Kartentyp auswählen.'
 
   Clesson\Silverstripe\PaymentAccount\Models\OnlineAccount:
     PLURALNAME: 'Online-Konten'
@@ -35,6 +36,7 @@ de:
     HOLDER: 'Kontoinhaber'
     PROVIDER: 'Anbieter'
     ACCOUNT_EMAIL: 'Konto-E-Mail'
+    PROVIDER_INVALID: 'Bitte einen gültigen Onlinekonto-Anbieter auswählen.'
 
   Clesson\Silverstripe\PaymentAccount\Constants\CreditCardType:
     VISA: 'Visa'

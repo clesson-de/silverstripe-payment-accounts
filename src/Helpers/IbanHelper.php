@@ -16,8 +16,8 @@ class IbanHelper
      * Validates an IBAN string.
      *
      * Strips whitespace, converts to uppercase and checks:
-     * - Minimum length of 15 characters
-     * - Country code is two ASCII letters
+     * - Length from 15 to 34 characters
+     * - Two-letter country code, two check digits and remaining alphanumeric characters
      * - Check digits pass the MOD-97 algorithm
      *
      * @param string $iban The raw IBAN string (whitespace is ignored).
@@ -27,11 +27,11 @@ class IbanHelper
     {
         $iban = strtoupper(preg_replace('/\s+/', '', $iban));
 
-        if (strlen($iban) < 15) {
+        if (strlen($iban) < 15 || strlen($iban) > 34) {
             return false;
         }
 
-        if (!ctype_alpha(substr($iban, 0, 2))) {
+        if (!preg_match('/^[A-Z]{2}[0-9]{2}[A-Z0-9]+$/D', $iban)) {
             return false;
         }
 
@@ -60,4 +60,3 @@ class IbanHelper
         return $remainder;
     }
 }
-

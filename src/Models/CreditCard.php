@@ -74,6 +74,8 @@ class CreditCard extends PaymentAccount
         $result = parent::validate();
         if (!$this->CardType) {
             $result->addError(_t(Form::class . '.FIELDISREQUIRED', '{name} is required', ['name' => $this->fieldLabel('CardType')]));
+        } elseif (!isset(CreditCardType::options()[$this->CardType])) {
+            $result->addError(_t(__CLASS__ . '.CARD_TYPE_INVALID', 'Select a valid card type.'));
         }
         return $result;
     }
@@ -129,4 +131,3 @@ class CreditCard extends PaymentAccount
     }
 
 }
-

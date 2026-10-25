@@ -70,6 +70,8 @@ class OnlineAccount extends PaymentAccount
         $result = parent::validate();
         if (!$this->Provider) {
             $result->addError(_t(Form::class . '.FIELDISREQUIRED', '{name} is required', ['name' => $this->fieldLabel('Provider')]));
+        } elseif (!isset(OnlineAccountProvider::options()[$this->Provider])) {
+            $result->addError(_t(__CLASS__ . '.PROVIDER_INVALID', 'Select a valid online account provider.'));
         }
         return $result;
     }
@@ -118,4 +120,3 @@ class OnlineAccount extends PaymentAccount
     }
 
 }
-

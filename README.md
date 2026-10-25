@@ -12,12 +12,38 @@ A Silverstripe module for managing payment accounts. It supports multiple accoun
 composer require clesson-de/silverstripe-payment-accounts
 ```
 
+The account models can be used on their own. To attach accounts to Contacts and
+manage them from a Contact's CMS interface, also install
+`clesson-de/silverstripe-contacts`; that module provides the Contact relation,
+ownership extension and GridField integration:
+
+```bash
+composer require clesson-de/silverstripe-contacts
+```
+
 Then run:
 
 ```
 /dev/build?flush=all
 ```
 
+### Runtime dependencies
+
+Composer installs the Silverstripe framework and
+`symbiote/silverstripe-gridfieldextensions`, which provides the multi-class
+GridField add action used by this module. The Contacts integration is separate
+to avoid a circular dependency: install `clesson-de/silverstripe-contacts` in
+the application to add Contact relations and the Contact CMS interface.
+
+## Sensitive payment data
+
+Bank account IBANs and online-account e-mail addresses are stored as account
+details and should be treated as sensitive personal data. Access is restricted
+to CMS users by the model permissions; configure CMS access carefully and
+protect database backups and other copies of the data. This module does not
+store complete credit-card numbers or card security codes: credit-card records
+contain only the card type, last four digits and expiry date. It does not
+process payments.
 
 ## Developer Documentation
 
@@ -30,7 +56,15 @@ PaymentAccount          (Holder, Alias, Note)
  └── OnlineAccount       (+ Provider, AccountEmail)
 ```
 
-All subclasses share the base `PaymentAccount` table. Silverstripe's ORM handles the JOIN automatically.
+Each subclass stores its base fields in the `PaymentAccount` table and its
+type-specific fields in a separate table. Silverstripe's ORM handles the JOIN
+automatically.
+
+Every account type has an optional `Alias` (`Varchar(100)`) for a personal name
+or identifier, editable in the CMS. `BankAccount::getSummary()` returns only the
+alias when set, otherwise the bank name and IBAN as before. Other account types
+retain their existing summaries. Run `/dev/build?flush=all` after upgrading to
+add the shared field.
 
 ### Constants
 
@@ -53,13 +87,13 @@ public function updateConfig(GridFieldConfig $config): void
 }
 ```
 
-Apply the extension to `Clesson\Silverstripe\PaymentAccount\Forms\GridFieldConfig_PaymentAccountsInContact` in your `_config/extensions.yml`.
+Apply the extension to `Clesson\Silverstripe\PaymentAccount\Forms\GridFieldConfig_PaymentAccountsInContact` in the host application's `_config/extensions.yml`.
 
 ### Database Tables
 
 | Table | Contents |
 |---|---|
-| `BankAccount_PaymentAccount` | Base fields (Alias, Holder, Note, ClassName) + ContactID (via contacts extension) |
+| `BankAccount_PaymentAccount` | Base fields (Holder, Alias, Note, ClassName) + ContactID (via contacts extension) |
 | `BankAccount_BankAccount` | Bank-specific fields (Name, BIC, IBAN) |
 | `BankAccount_CreditCard` | Card-specific fields (CardType, Last4Digits, ExpiryDate) |
 | `BankAccount_OnlineAccount` | Online account fields (Provider, AccountEmail) |

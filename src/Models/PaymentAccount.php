@@ -86,14 +86,6 @@ class PaymentAccount extends DataObject
     }
 
     /**
-     * Sets default values before the record is first saved.
-     */
-    public function populateDefaults(): void
-    {
-        parent::populateDefaults();
-    }
-
-    /**
      * Returns the CMS edit form fields for this record.
      *
      * @return FieldList
@@ -188,4 +180,3 @@ class PaymentAccount extends DataObject
     }
 
 }
-
