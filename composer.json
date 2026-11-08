@@ -19,6 +19,7 @@
         }
     ],
     "require": {
+        "php": "^8.3",
         "silverstripe/framework": "^6",
         "symbiote/silverstripe-gridfieldextensions": "^5"
     },
@@ -28,5 +29,14 @@
         }
     },
     "prefer-stable": true,
-    "minimum-stability": "dev"
+    "minimum-stability": "dev",
+    "require-dev": {
+        "clesson-de/silverstripe-codeguard": "^0.0.3"
+    },
+    "config": {
+        "allow-plugins": {
+            "composer/installers": true,
+            "silverstripe/vendor-plugin": true
+        }
+    }
 }

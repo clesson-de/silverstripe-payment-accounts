@@ -8,6 +8,8 @@ A Silverstripe module for managing payment accounts. It supports multiple accoun
 
 ## Installation
 
+Requires PHP 8.3 or newer (within PHP 8) and Silverstripe 6.
+
 ```bash
 composer require clesson-de/silverstripe-payment-accounts
 ```
