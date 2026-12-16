@@ -2,3 +2,7 @@
 .DS_Store
 /vendor/
 /public/_resources/
+
+# Operating-system metadata
+Thumbs.db
+desktop.ini
