@@ -1,16 +1,18 @@
 {
     "name": "clesson-de/silverstripe-payment-accounts",
-    "description": "Manage payment accounts (bank accounts, credit cards, online accounts) for contacts.",
+    "description": "Payment accounts for Silverstripe CMS records: bank accounts (IBAN, BIC), credit cards and online accounts such as PayPal.",
     "type": "silverstripe-vendormodule",
-    "license": "BSD-3-Clause",
     "keywords": [
         "silverstripe",
-        "extension",
-        "payment accounts",
-        "bank account",
-        "credit card",
+        "cms",
+        "payment-accounts",
+        "bank-account",
+        "iban",
+        "credit-card",
         "paypal"
     ],
+    "homepage": "https://github.com/clesson-de/silverstripe-payment-accounts",
+    "license": "BSD-3-Clause",
     "authors": [
         {
             "name": "Kai Feldmaier",
@@ -18,25 +20,29 @@
             "homepage": "https://clesson.de"
         }
     ],
+    "support": {
+        "issues": "https://github.com/clesson-de/silverstripe-payment-accounts/issues",
+        "source": "https://github.com/clesson-de/silverstripe-payment-accounts"
+    },
     "require": {
         "php": "^8.3",
         "silverstripe/framework": "^6",
         "symbiote/silverstripe-gridfieldextensions": "^5"
+    },
+    "require-dev": {
+        "clesson-de/silverstripe-codeguard": "^0.0.3"
     },
     "autoload": {
         "psr-4": {
             "Clesson\\Silverstripe\\PaymentAccount\\": "src/"
         }
     },
-    "prefer-stable": true,
-    "minimum-stability": "dev",
-    "require-dev": {
-        "clesson-de/silverstripe-codeguard": "^0.0.3"
-    },
     "config": {
         "allow-plugins": {
             "composer/installers": true,
             "silverstripe/vendor-plugin": true
         }
-    }
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true
 }
