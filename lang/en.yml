@@ -53,9 +53,6 @@ en:
     GOOGLE_PAY: 'Google Pay'
     OTHER: 'Other'
 
-  Clesson\Silverstripe\PaymentAccount\Extensions\Contact:
-    PAYMENT_ACCOUNTS: 'Payment accounts'
-
   Clesson\Silverstripe\PaymentAccount\Forms\GridFieldConfig_PaymentAccountsInContact:
     TYPE: 'Type'
     SUMMARY: 'Details'

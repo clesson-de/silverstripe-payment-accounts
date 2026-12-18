@@ -1,0 +1,58 @@
+it:
+  Clesson\Silverstripe\PaymentAccount\Common:
+    ID: 'ID'
+    CREATED: 'Creato'
+    LAST_EDITED: 'Ultima modifica'
+
+  Clesson\Silverstripe\PaymentAccount\Models\PaymentAccount:
+    PLURALNAME: 'Conti di pagamento'
+    SINGULARNAME: 'Conto di pagamento'
+    HOLDER: 'Intestatario del conto'
+    ALIAS: 'Alias'
+    NOTE: 'Nota'
+    CONTACT: 'Contatto'
+
+  Clesson\Silverstripe\PaymentAccount\Models\BankAccount:
+    PLURALNAME: 'Conti bancari'
+    SINGULARNAME: 'Conto bancario'
+    HOLDER: 'Intestatario del conto bancario'
+    NAME: 'Banca'
+    IBAN: 'IBAN'
+    BIC: 'BIC'
+    IBAN_INVALID: 'L''IBAN {iban} non è valido.'
+
+  Clesson\Silverstripe\PaymentAccount\Models\CreditCard:
+    PLURALNAME: 'Carte di credito'
+    SINGULARNAME: 'Carta di credito'
+    HOLDER: 'Titolare della carta'
+    CARD_TYPE: 'Tipo di carta'
+    LAST_4_DIGITS: 'Ultime 4 cifre'
+    EXPIRY_DATE: 'Data di scadenza'
+    CARD_TYPE_INVALID: 'Selezionare un tipo di carta valido.'
+
+  Clesson\Silverstripe\PaymentAccount\Models\OnlineAccount:
+    PLURALNAME: 'Account online'
+    SINGULARNAME: 'Account online'
+    HOLDER: 'Titolare dell''account'
+    PROVIDER: 'Fornitore'
+    ACCOUNT_EMAIL: 'E-mail dell''account'
+    PROVIDER_INVALID: 'Selezionare un fornitore di account online valido.'
+
+  Clesson\Silverstripe\PaymentAccount\Constants\CreditCardType:
+    VISA: 'Visa'
+    MASTERCARD: 'Mastercard'
+    AMEX: 'American Express'
+    DINERS: 'Diners Club'
+    OTHER: 'Altro'
+
+  Clesson\Silverstripe\PaymentAccount\Constants\OnlineAccountProvider:
+    PAYPAL: 'PayPal'
+    STRIPE: 'Stripe'
+    KLARNA: 'Klarna'
+    APPLE_PAY: 'Apple Pay'
+    GOOGLE_PAY: 'Google Pay'
+    OTHER: 'Altro'
+
+  Clesson\Silverstripe\PaymentAccount\Forms\GridFieldConfig_PaymentAccountsInContact:
+    TYPE: 'Tipo'
+    SUMMARY: 'Dettagli'

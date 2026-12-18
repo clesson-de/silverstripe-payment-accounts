@@ -1,0 +1,58 @@
+nl:
+  Clesson\Silverstripe\PaymentAccount\Common:
+    ID: 'ID'
+    CREATED: 'Aangemaakt'
+    LAST_EDITED: 'Laatst bewerkt'
+
+  Clesson\Silverstripe\PaymentAccount\Models\PaymentAccount:
+    PLURALNAME: 'Betaalrekeningen'
+    SINGULARNAME: 'Betaalrekening'
+    HOLDER: 'Rekeninghouder'
+    ALIAS: 'Alias'
+    NOTE: 'Notitie'
+    CONTACT: 'Contact'
+
+  Clesson\Silverstripe\PaymentAccount\Models\BankAccount:
+    PLURALNAME: 'Bankrekeningen'
+    SINGULARNAME: 'Bankrekening'
+    HOLDER: 'Houder van de bankrekening'
+    NAME: 'Bank'
+    IBAN: 'IBAN'
+    BIC: 'BIC'
+    IBAN_INVALID: 'De IBAN {iban} is ongeldig.'
+
+  Clesson\Silverstripe\PaymentAccount\Models\CreditCard:
+    PLURALNAME: 'Creditcards'
+    SINGULARNAME: 'Creditcard'
+    HOLDER: 'Kaarthouder'
+    CARD_TYPE: 'Kaarttype'
+    LAST_4_DIGITS: 'Laatste 4 cijfers'
+    EXPIRY_DATE: 'Vervaldatum'
+    CARD_TYPE_INVALID: 'Selecteer een geldig kaarttype.'
+
+  Clesson\Silverstripe\PaymentAccount\Models\OnlineAccount:
+    PLURALNAME: 'Onlineaccounts'
+    SINGULARNAME: 'Onlineaccount'
+    HOLDER: 'Accounthouder'
+    PROVIDER: 'Aanbieder'
+    ACCOUNT_EMAIL: 'E-mailadres van het account'
+    PROVIDER_INVALID: 'Selecteer een geldige aanbieder voor het onlineaccount.'
+
+  Clesson\Silverstripe\PaymentAccount\Constants\CreditCardType:
+    VISA: 'Visa'
+    MASTERCARD: 'Mastercard'
+    AMEX: 'American Express'
+    DINERS: 'Diners Club'
+    OTHER: 'Overig'
+
+  Clesson\Silverstripe\PaymentAccount\Constants\OnlineAccountProvider:
+    PAYPAL: 'PayPal'
+    STRIPE: 'Stripe'
+    KLARNA: 'Klarna'
+    APPLE_PAY: 'Apple Pay'
+    GOOGLE_PAY: 'Google Pay'
+    OTHER: 'Overig'
+
+  Clesson\Silverstripe\PaymentAccount\Forms\GridFieldConfig_PaymentAccountsInContact:
+    TYPE: 'Type'
+    SUMMARY: 'Details'
